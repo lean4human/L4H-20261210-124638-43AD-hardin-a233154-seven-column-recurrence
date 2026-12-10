@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124638-43AD-hardin-a233154-seven-column-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 7$ arrays with entries in $\\{0,1,2\\}$ in which every horizontally or antidiagonally adjacent pair has sum different from $2$. Does the following empirical recurrence from OEIS A233154 hold for every integer $n\\ge 5$?\n\n$$a(n)=42a(n-1)-351a(n-2)+972a(n-3)-810a(n-4).$$",
+          "title": "Hardin’s fourth-order recurrence for seven-column arrays (OEIS A233154)",
+          "value": "The recurrence would determine all seven-column strip counts from the first four positive heights."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $n\\times 7$ 数组的数量。数组的元素取自 $\\{0,1,2\\}$，每一对横向相邻或沿反对角线相邻的格子中，两个元素的和均不等于 $2$。OEIS A233154 所列的下述经验递推是否对每个整数 $n\\ge 5$ 都成立？\n\n$$a(n)=42a(n-1)-351a(n-2)+972a(n-3)-810a(n-4).$$",
+          "title": "Hardin 的七列数组四阶递推（OEIS A233154）",
+          "value": "四阶递推与前四个正高度的计数一起确定所有正高度的七列数组计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A233154, FORMULA, first line, “Empirical: a(n) = 42*a(n-1) - 351*a(n-2) + 972*a(n-3) - 810*a(n-4).” NAME defines the array count, and OFFSET is 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s entry lists the recurrence as empirical. TrureTuring later proved the full recurrence for the literal count in the cited Lean declaration. Its natural parameter starts at zero and corresponds to leading OEIS index five.",
+        "revision": "e22a7ba5266adc3e834d810fec81ce19c80dcbc4",
+        "sha256": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f"
+      },
+      "state": "preparing",
+      "target_digest": "053f307e60f009a221cc9734ad8054f59c7ff425d962c3e7e3333dab52ad1689"
+    }
+  }
 }
