@@ -24,6 +24,30 @@
           "value": "四阶递推与前四个正高度的计数一起确定所有正高度的七列数组计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At height one the diagonal condition has an empty row-successor range. The first recurrence instance has leading height five and smallest lagged height one.",
+        "correspondence": {
+          "conclusion": "The integer count at the leading height equals the signed combination at lags one through four with coefficients 42, minus 351, plus 972 and minus 810.",
+          "correspondence": "Let the source leading height be the natural Lean parameter plus five. The succeeding offsets four through one then give exactly the four source lags.",
+          "definitions": "Cells form Fin n × Fin 7, labels are Fin 3, and the array count is the cardinality of the assignments passing both local predicates.",
+          "hypotheses": "A horizontal bond and an upper-right to lower-left bond are tested whenever their coordinates are in bounds. Both must have sum different from two.",
+          "reviewer": "site-review-fg5Xm35RKhd9JFlRfIz4S5ULGDDP_HdZDlu0wxpyHpk",
+          "scope": "This target covers the first FORMULA line for width seven. The same entry separately attributes a rational generating function to Colin Barker.",
+          "source_statement": "OEIS A233154 NAME and OFFSET fix the count and indexing. The first FORMULA line is the empirical recurrence formalized here."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib for finite sets, decidability and integer casts. The prior-solution reference pins the TrureTuring recurrence theorem.",
+        "domains": "The source heights in the sequence are positive integers. The count is a natural cardinality, and all recurrence terms are cast to integers.",
+        "evidence": {
+          "audit_sha256": "5cf5d020c5d90c4484e1005b6ab186d1bf869399b788222f00b12de791e1f15b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "223265c72fb7a345ed0ed6c1b83d5c106397cff35b63a4ca0529a3bb21599bf7"
+        },
+        "nonvacuity": "A constant zero assignment is legal at every positive height, and the natural parameter zero gives the first concrete recurrence instance.",
+        "preparer": "site-publication-e22a7ba5266adc3e834d810fec81ce19c80dcbc4",
+        "reviewer": "site-review-fg5Xm35RKhd9JFlRfIz4S5ULGDDP_HdZDlu0wxpyHpk",
+        "source_sha256": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f",
+        "target_digest": "053f307e60f009a221cc9734ad8054f59c7ff425d962c3e7e3333dab52ad1689"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "e22a7ba5266adc3e834d810fec81ce19c80dcbc4",
         "sha256": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "053f307e60f009a221cc9734ad8054f59c7ff425d962c3e7e3333dab52ad1689"
     }
   }

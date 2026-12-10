@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one there are seven cells and horizontal bonds, with no consecutive rows available.",
+      "clause": "literal-seven-column-count",
+      "conclusion": "The filtered cardinality is the literal value a(n) and counts each eligible assignment of cells once.",
+      "definitions": "Fin n × Fin 7 gives ordered cell coordinates, and Fin 3 gives exactly the three source labels.",
+      "dependencies": "Mathlib supplies the finite function universe and decidability, while the two local predicates define membership.",
+      "hypotheses": "The filter retains exactly the arrays satisfying the conjunction of the two in-bounds bond predicates.",
+      "nonvacuity": "The constant zero array passes every bond check, so the legal array set is inhabited at each positive height.",
+      "quantifiers": "Each positive source height has a count, and the recurrence uses that count only at positive heights.",
+      "scope_and_credit": "OEIS A233154 NAME supplies the seven-column count and credits R. H. Hardin as the entry author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width seven gives six horizontal bonds per row, and the rightmost cell can appear as a successor.",
+      "clause": "horizontal-adjacency",
+      "conclusion": "A horizontal pair is accepted exactly when the value of one cell differs from two minus the other.",
+      "definitions": "RowLegal reads positions j and j + 1 from a single row and compares the sum of their natural values to two.",
+      "dependencies": "The full grid predicate invokes RowLegal on every row, including the final row of the grid.",
+      "hypotheses": "The Fin column index and the bound j.val + 1 < k are precisely the condition that both cells exist.",
+      "nonvacuity": "At every positive height there are horizontal bonds, and a constant zero row satisfies each of them.",
+      "quantifiers": "The condition applies for every row and every column with an in-bounds immediate successor.",
+      "scope_and_credit": "The horizontal condition is part of the original OEIS NAME and applies to every counted array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height one yields zero such bonds, and at larger heights the last row can occur as the lower endpoint.",
+      "clause": "antidiagonal-adjacency",
+      "conclusion": "Each upper-right and lower-left pair must have natural-number sum different from two.",
+      "definitions": "Compatible reads column j + 1 from the upper row and column j from the lower row.",
+      "dependencies": "Legal conjoins the row-wise horizontal condition with exactly the successive-row Compatible condition.",
+      "hypotheses": "The consecutive-row bound in Legal and the consecutive-column bound in Compatible make both coordinates valid.",
+      "nonvacuity": "Height two has six antidiagonal bonds, with a constant zero grid satisfying the exclusions on all six.",
+      "quantifiers": "Every row with a successor and every column with a successor supplies one antidiagonal bond.",
+      "scope_and_credit": "OEIS NAME names antidiagonal adjacency, and the pinned dossier explicitly records its coordinate convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural parameter zero means leading height five and uses heights four, three, two and one on the right.",
+      "clause": "integer-domain-and-first-index",
+      "conclusion": "Using offsets five through one gives the source terms at the leading height and the four immediately preceding heights.",
+      "definitions": "The target casts every natural cardinality to the integers in the displayed equality.",
+      "dependencies": "The casts choose integer arithmetic for the subtractions and leave the counting domain finite.",
+      "hypotheses": "OFFSET starts the source at one, so a leading height of at least five makes each of the four lagged terms defined.",
+      "nonvacuity": "The least natural parameter is zero, giving a specific recurrence instance with all five counts defined.",
+      "quantifiers": "For every leading integer height at least five there is exactly one natural parameter, namely the height minus five.",
+      "scope_and_credit": "The leading bound follows from the entry’s OFFSET and the four lagged arguments on its first FORMULA line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the equality starts at source index five, and every successor raises all five indices by one.",
+      "clause": "universal-signed-recurrence",
+      "conclusion": "The positive equality has coefficients 42, minus 351, plus 972 and minus 810 at the four respective lags.",
+      "definitions": "Each term is the same width-seven filtered count at its own height, cast to the integer domain.",
+      "dependencies": "The target unfolds to the literal count and integer equality using Mathlib, and the pinned result is available as a prior solution.",
+      "hypotheses": "All counted arrays use the stated alphabet and both bond rules at each of the five heights.",
+      "nonvacuity": "The recurrence is a claim about a defined finite count at every height in its range, beginning with the concrete fifth index.",
+      "quantifiers": "The Lean universal natural quantifier covers exactly the source’s every-integer quantifier from leading height five onward.",
+      "scope_and_credit": "The first FORMULA line is Hardin’s empirical recurrence. The second line is Barker’s separate generating function, and TrureTuring owns the cited formal recurrence result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "223265c72fb7a345ed0ed6c1b83d5c106397cff35b63a4ca0529a3bb21599bf7",
+  "repository": "lean4human/L4H-20261210-124638-43AD-hardin-a233154-seven-column-recurrence",
+  "reviewer_operation": "site-review-fg5Xm35RKhd9JFlRfIz4S5ULGDDP_HdZDlu0wxpyHpk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target account for the entire first FORMULA line together with the count in NAME and the first index in OFFSET. Each count uses all and only the labelled seven-column arrays satisfying the horizontal and antidiagonal exclusions. The integer equality agrees in all four signs and lags and covers each leading height starting at five. The second FORMULA line records Colin Barker’s separate generating function, whose initial coefficients are outside the first-line recurrence target.",
+  "source_digest": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f",
+  "target_id": "proposition"
+}

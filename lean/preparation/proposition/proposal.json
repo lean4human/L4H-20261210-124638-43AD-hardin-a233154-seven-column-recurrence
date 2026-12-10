@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 7$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "literal-seven-column-count",
+      "lean_fragment": "def hardin233154Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun f : Fin n × Fin 7 → Fin 3 => hardin233154Legal f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constrained pairs are $(i,j),(i,j+1)$ and $(i,j+1),(i+1,j)$ whenever both cells are in the array.",
+      "id": "horizontal-adjacency",
+      "lean_fragment": "private def hardin233154RowLegal {k : ℕ} (r : Hardin233154Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(i,j+1),(i+1,j)$ whenever both cells are in the array. These are the only constraints.",
+      "id": "antidiagonal-adjacency",
+      "lean_fragment": "private def hardin233154Compatible {k : ℕ} (r s : Hardin233154Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each labelled array is counted once, and the recurrence is interpreted over the integers. The OEIS offset is $1$, so $n=5$ is the first index with all four preceding terms defined.",
+      "id": "integer-domain-and-first-index",
+      "lean_fragment": "/-- Lean uses n + 5 for the leading OEIS index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardin233154Count (n + 5) : ℤ) =\n    42 * (hardin233154Count (n + 4) : ℤ) - 351 * (hardin233154Count (n + 3) : ℤ) +\n      972 * (hardin233154Count (n + 2) : ℤ) - 810 * (hardin233154Count (n + 1) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following empirical recurrence from OEIS A233154 hold for every integer $n\\ge 5$?\n\n$$a(n)=42a(n-1)-351a(n-2)+972a(n-3)-810a(n-4).$$",
+      "id": "universal-signed-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardin233154Count (n + 5) : ℤ) =\n    42 * (hardin233154Count (n + 4) : ℤ) - 351 * (hardin233154Count (n + 3) : ℤ) +\n      972 * (hardin233154Count (n + 2) : ℤ) - 810 * (hardin233154Count (n + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e22a7ba5266adc3e834d810fec81ce19c80dcbc4",
+  "reading": {
+    "en": {
+      "contribution": "The target states that the signed order-four recurrence holds for the literal array count at every leading height from five onward.",
+      "credit": "R. H. Hardin authored OEIS A233154, where the recurrence is labelled empirical. TrureTuring provides the cited later formal proof.",
+      "motivation": "The entry gives a short continuation rule for counts of seven-column arrays with local sum exclusions.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 7$ arrays with entries in $\\{0,1,2\\}$ in which every horizontally or antidiagonally adjacent pair has sum different from $2$. Does the following empirical recurrence from OEIS A233154 hold for every integer $n\\ge 5$?\n\n$$a(n)=42a(n-1)-351a(n-2)+972a(n-3)-810a(n-4).$$",
+      "title": "Hardin’s fourth-order recurrence for seven-column arrays (OEIS A233154)"
+    },
+    "zh": {
+      "contribution": "Lean 命题以逐格标号的合法数组数为数列，在整数中断言从第五项起每一项满足原四阶递推。",
+      "credit": "R. H. Hardin 编写了 OEIS A233154，条目把递推标作经验公式。所引正式证明来自 TrureTuring。",
+      "motivation": "原条目给出了七列数组计数的简短递推，数组受横向与反对角线的局部和约束。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $n\\times 7$ 数组的数量。数组的元素取自 $\\{0,1,2\\}$，每一对横向相邻或沿反对角线相邻的格子中，两个元素的和均不等于 $2$。OEIS A233154 所列的下述经验递推是否对每个整数 $n\\ge 5$ 都成立？\n\n$$a(n)=42a(n-1)-351a(n-2)+972a(n-3)-810a(n-4).$$",
+      "title": "Hardin 的七列数组四阶递推（OEIS A233154）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124638-43AD-hardin-a233154-seven-column-recurrence",
+  "review_scope": {
+    "boundary_cases": "At height one the diagonal condition has an empty row-successor range. The first recurrence instance has leading height five and smallest lagged height one.",
+    "correspondence": {
+      "conclusion": "The integer count at the leading height equals the signed combination at lags one through four with coefficients 42, minus 351, plus 972 and minus 810.",
+      "correspondence": "Let the source leading height be the natural Lean parameter plus five. The succeeding offsets four through one then give exactly the four source lags.",
+      "definitions": "Cells form Fin n × Fin 7, labels are Fin 3, and the array count is the cardinality of the assignments passing both local predicates.",
+      "hypotheses": "A horizontal bond and an upper-right to lower-left bond are tested whenever their coordinates are in bounds. Both must have sum different from two.",
+      "reviewer": "site-review-fg5Xm35RKhd9JFlRfIz4S5ULGDDP_HdZDlu0wxpyHpk",
+      "scope": "This target covers the first FORMULA line for width seven. The same entry separately attributes a rational generating function to Colin Barker.",
+      "source_statement": "OEIS A233154 NAME and OFFSET fix the count and indexing. The first FORMULA line is the empirical recurrence formalized here."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib for finite sets, decidability and integer casts. The prior-solution reference pins the TrureTuring recurrence theorem.",
+    "domains": "The source heights in the sequence are positive integers. The count is a natural cardinality, and all recurrence terms are cast to integers.",
+    "nonvacuity": "A constant zero assignment is legal at every positive height, and the natural parameter zero gives the first concrete recurrence instance.",
+    "preparer": "site-publication-e22a7ba5266adc3e834d810fec81ce19c80dcbc4",
+    "reviewer": "site-review-fg5Xm35RKhd9JFlRfIz4S5ULGDDP_HdZDlu0wxpyHpk",
+    "source_sha256": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f",
+    "target_digest": "053f307e60f009a221cc9734ad8054f59c7ff425d962c3e7e3333dab52ad1689"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A233154, FORMULA, first line, “Empirical: a(n) = 42*a(n-1) - 351*a(n-2) + 972*a(n-3) - 810*a(n-4).” NAME defines the array count, and OFFSET is 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s entry lists the recurrence as empirical. TrureTuring later proved the full recurrence for the literal count in the cited Lean declaration. Its natural parameter starts at zero and corresponds to leading OEIS index five.",
+    "revision": "e22a7ba5266adc3e834d810fec81ce19c80dcbc4",
+    "sha256": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f"
+  },
+  "source_digest": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f",
+  "sources": {
+    "README.md": {
+      "sha256": "1396d9cb6f0929447bd5f1325ea8a77265a2599861060f543ca1c5ef5118ea0f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev Hardin233154Row (k : ℕ) := Fin k → Fin 3\n\n/-- Consecutive entries in a row have natural-number sum different from two. -/\nprivate def hardin233154RowLegal {k : ℕ} (r : Hardin233154Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2\n\n/-- The upper-right and lower-left entries have natural-number sum different from two. -/\nprivate def hardin233154Compatible {k : ℕ} (r s : Hardin233154Row k) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2\n\nprivate instance hardin233154DecidableRowLegal {k : ℕ} (r : Hardin233154Row k) :\n    Decidable (hardin233154RowLegal r) :=\n  inferInstanceAs (Decidable (∀ _ _, _))\n\nprivate instance hardin233154DecidableCompatible {k : ℕ} (r s : Hardin233154Row k) :\n    Decidable (hardin233154Compatible r s) :=\n  inferInstanceAs (Decidable (∀ _ _, _))\n\nprivate def hardin233154Legal {k n : ℕ} (f : Fin n × Fin k → Fin 3) : Prop :=\n  (∀ i, hardin233154RowLegal (fun j => f (i, j))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n),\n    hardin233154Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, h⟩, j)))\n\nprivate instance hardin233154DecidableLegal {k n : ℕ} (f : Fin n × Fin k → Fin 3) :\n    Decidable (hardin233154Legal f) :=\n  inferInstanceAs (Decidable (_ ∧ _))\n\n/-- The number of labelled arrays of height n and width seven satisfying both bond rules. -/\ndef hardin233154Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun f : Fin n × Fin 7 → Fin 3 => hardin233154Legal f)).card\n\n/-- Lean uses n + 5 for the leading OEIS index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardin233154Count (n + 5) : ℤ) =\n    42 * (hardin233154Count (n + 4) : ℤ) - 351 * (hardin233154Count (n + 3) : ℤ) +\n      972 * (hardin233154Count (n + 2) : ℤ) - 810 * (hardin233154Count (n + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "053f307e60f009a221cc9734ad8054f59c7ff425d962c3e7e3333dab52ad1689"
+  },
+  "target_id": "proposition"
+}
